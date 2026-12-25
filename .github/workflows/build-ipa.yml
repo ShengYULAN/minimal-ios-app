@@ -50,4 +50,5 @@ jobs:
         with:
           name: HelloiOS-unsigned-ipa
           path: HelloiOS-unsigned.ipa
+          retention-days: 7
           if-no-files-found: error
