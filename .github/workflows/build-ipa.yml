@@ -28,7 +28,7 @@ jobs:
             -target HelloiOS \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -37,7 +37,7 @@ jobs:
       - name: Package unsigned IPA
         run: |
           set -euo pipefail
-          APP_PATH="build/Build/Products/Release-iphoneos/HelloiOS.app"
+          APP_PATH="build/Release-iphoneos/HelloiOS.app"
           test -d "$APP_PATH"
           rm -rf Payload
           mkdir Payload
